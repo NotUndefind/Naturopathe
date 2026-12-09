@@ -26,7 +26,7 @@ export default function Pricing() {
 												<span className="ml-2 text-sm text-white/65">{it.detail}</span>
 											)}
 										</span>
-										<span className="ml-auto font-display text-xl tabular-nums">{it.price}</span>
+										<span className="ml-auto text-lg font-semibold tabular-nums">{it.price}</span>
 									</li>
 								))}
 							</ul>

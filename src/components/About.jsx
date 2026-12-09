@@ -47,7 +47,7 @@ export default function About() {
 							de Vienne, ou en visio.
 						</p>
 					</div>
-					<p className="mt-10 font-title text-4xl text-primary">
+					<p className="mt-10 font-title text-4xl font-semibold text-primary">
 						Bénédicte Manin
 					</p>
 				</div>

@@ -1,95 +1,97 @@
 import Container from "./common/Container";
 import SectionHeading from "./common/SectionHeading";
 
-const principes = [
-	{
-		title: "Remonter à la cause",
-		text: "Inspirée des enseignements d’Hippocrate, elle cherche l’origine des déséquilibres et le fonctionnement de votre corps, au-delà des symptômes.",
-	},
-	{
-		title: "Prévenir",
-		text: "Elle s’appuie sur les capacités d’autoguérison du corps et sur ce qui vous rend unique, pour une démarche personnalisée.",
-	},
-	{
-		title: "Rendre autonome",
-		text: "Éducatrice de santé, elle vous transmet les clés pour devenir acteur de votre bien-être et responsable de votre capital santé.",
-	},
-	{
-		title: "S’appuyer sur la nature",
-		text: "Alimentation, hygiène de vie, activité physique, émotions. Ses outils : phytothérapie, gemmothérapie, huiles essentielles, élixirs floraux, réflexologie, massages, respiration, contact avec la nature.",
-	},
-];
-
-const etapes = [
-	{
-		title: "Le bilan de vitalité",
-		text: "Lors de la première séance, nous retraçons ensemble les moments clés de votre histoire : antécédents, état de santé, habitudes, alimentation, état émotionnel et attentes.",
-	},
-	{
-		title: "Les séances de suivi",
-		text: "Je vous accompagne dans votre programme, je soutiens votre motivation et vous transmets des conseils adaptés à votre évolution.",
-	},
+// Contenu d'origine : ne pas reformuler (validé par la cliente)
+const piliers = [
+	<>
+		<strong>La naturopathie</strong> s’inspire des enseignements
+		d’Hippocrate, elle s’attache à remonter à la cause des déséquilibres
+		et à comprendre le fonctionnement de notre corps, au-delà du
+		symptomatique.
+	</>,
+	<>
+		<strong>La naturopathie</strong> est préventive, elle s’appuie sur les
+		capacités d’autoguérison de notre corps. Elle s’intéresse aux
+		spécificités qui nous constituent pour proposer une démarche
+		personnalisée.
+	</>,
+	<>
+		<strong>La naturopathie</strong> est éducatrice de santé : elle vous
+		transmet les clés pour être acteur de votre bien être et vous guider
+		vers l’autonomie : vous devenez responsable de votre capital santé.
+	</>,
+	<>
+		<strong>La naturopathie</strong> se base sur l’alimentation, l’hygiène
+		de vie, l’activité physique, l’émotionnel. Ses méthodes de soins sont
+		la phytothérapie, la gemmothérapie, les huiles essentielles, les
+		élixirs floraux, … associées à des techniques corporelles, la
+		réflexologie, les massages bien-être, l’activité physique, les
+		exercices respiratoires, le contact avec la nature...
+	</>,
 ];
 
 export default function Naturopathy() {
 	return (
 		<section id="whatIsIt" aria-labelledby="naturo-title" className="bg-nothing py-20 md:py-28">
 			<Container>
-				<div className="grid gap-10 md:grid-cols-[5fr_7fr] md:gap-20">
-					<SectionHeading id="naturo-title">La naturopathie</SectionHeading>
-					<div className="max-w-[62ch] space-y-5">
+				<div className="grid gap-8 md:grid-cols-[5fr_7fr] md:gap-20">
+					<div>
+						<SectionHeading id="naturo-title">La Naturopathie</SectionHeading>
+						<h3 className="mt-3 text-3xl text-muted">Qu'est-ce que c'est ?</h3>
+					</div>
+					<div className="max-w-[62ch] space-y-4">
 						<p className="text-xl leading-relaxed">
-							Reconnue par l’OMS depuis 2001 comme médecine
-							traditionnelle, la naturopathie s’intéresse à la
-							personne dans sa globalité : dimensions physique,
-							psychique, émotionnelle et énergétique.
+							<strong>La naturopathie</strong> est reconnue depuis
+							2001 par l’OMS comme médecine traditionnelle.
 						</p>
 						<p>
-							Elle vise à préserver et optimiser votre santé et
-							votre qualité de vie, en harmonie avec votre
-							environnement. La santé y est entendue comme un
-							« état de complet bien-être physique, mental et
-							social », et pas seulement comme une absence de
-							maladie.
+							Elle s’intéresse à la personne dans sa globalité,
+							dans ses dimensions physique, psychique,
+							émotionnelle, énergétique.
+						</p>
+						<p>
+							Elle vise à préserver et optimiser votre santé
+							globale, votre qualité de vie en harmonie avec votre
+							environnement.
+						</p>
+						<p>
+							Par santé, il faut entendre « état de complet
+							bien-être physique, mental et social » et pas
+							seulement une absence de maladie.
 						</p>
 					</div>
 				</div>
 
-				<dl className="mt-16 grid gap-x-16 gap-y-10 md:mt-20 md:grid-cols-2">
-					{principes.map((p) => (
-						<div key={p.title} className="border-t border-primary/20 pt-6">
-							<dt className="font-display text-2xl">{p.title}</dt>
-							<dd className="mt-3 max-w-[52ch] text-primary/85">{p.text}</dd>
-						</div>
+				<ul className="mt-16 grid gap-x-16 gap-y-10 md:mt-20 md:grid-cols-2">
+					{piliers.map((texte, i) => (
+						<li key={i} className="border-t border-primary/20 pt-6">
+							<p className="max-w-[54ch]">{texte}</p>
+						</li>
 					))}
-				</dl>
+				</ul>
 
-				<div className="mt-20 grid gap-10 md:grid-cols-[5fr_7fr] md:gap-20">
-					<h3 className="text-3xl">Comment se déroule l’accompagnement</h3>
-					<ol className="space-y-8">
-						{etapes.map((e, i) => (
-							<li key={e.title} className="grid grid-cols-[3rem_1fr] gap-4">
-								<span
-									aria-hidden="true"
-									className="grid h-12 w-12 place-items-center rounded-full border border-gold-deep font-display text-xl text-gold-deep"
-								>
-									{i + 1}
-								</span>
-								<div>
-									<p className="font-display text-2xl">{e.title}</p>
-									<p className="mt-2 max-w-[52ch]">{e.text}</p>
-								</div>
-							</li>
-						))}
-					</ol>
+				<div className="mt-16 grid gap-8 rounded-primary bg-white p-8 md:mt-20 md:grid-cols-2 md:gap-16 md:p-12">
+					<p>
+						<strong>La première séance, bilan de vitalité : </strong>
+						nous retraçons ensemble les moments clés de votre
+						histoire de vie : nous abordons vos antécédents, votre
+						état de santé, vos habitudes, votre alimentation, votre
+						état émotionnel, vos attentes.
+					</p>
+					<p>
+						<strong>Les consultations de suivi :</strong> je vous
+						accompagne dans votre programme, votre motivation et la
+						transmission de conseils adaptés.
+					</p>
 				</div>
 
-				<p className="mt-16 max-w-[80ch] border-l-2 border-accent pl-5 text-sm text-muted">
+				<p className="mt-12 max-w-[80ch] border-l-2 border-accent pl-5 text-sm text-muted">
 					La naturopathie est complémentaire de la médecine
-					conventionnelle et ne dispense pas des soins médicaux. Le
-					naturopathe ne pose aucun diagnostic et ne délivre pas de
-					prescription. N’arrêtez ou ne modifiez jamais un traitement
-					en cours sans l’avis de votre médecin traitant.
+					conventionnelle et ne dispense pas des soins médicaux
+					conventionnels. Le naturopathe ne pose aucun diagnostic, ne
+					délivre pas de prescription. N’arrêtez ou ne modifiez jamais
+					un traitement en cours sans l’avis de votre médecin
+					traitant.
 				</p>
 			</Container>
 		</section>

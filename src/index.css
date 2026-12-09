@@ -24,9 +24,9 @@
 	--radius-full: 9999px;
 	--radius-primary: 1.25rem;
 
-	--font-display: "Marcellus", Georgia, serif;
-	--font-title: "Dancing Script", cursive; /* signature uniquement */
-	--font-text: "Fustat", system-ui, sans-serif;
+	/* Charte graphique : ne pas changer les polices */
+	--font-title: "Dancing Script", cursive; /* titres */
+	--font-text: "Fustat", system-ui, sans-serif; /* texte */
 }
 
 @layer base {
@@ -42,8 +42,8 @@
 	h1,
 	h2,
 	h3 {
-		@apply font-display font-normal;
-		line-height: 1.1;
+		@apply font-title font-semibold;
+		line-height: 1.15;
 		text-wrap: balance;
 	}
 	p {
@@ -73,7 +73,7 @@
 		margin-top: 0.9em;
 	}
 	.soin h4 {
-		@apply font-display text-xl;
+		@apply font-text text-lg font-semibold;
 		margin-top: 1.6em;
 	}
 }

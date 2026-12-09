@@ -17,7 +17,7 @@ export default function Contact() {
 						<div>
 							<dt className="text-sm text-muted">Téléphone</dt>
 							<dd className="mt-1">
-								<a href={contact.phoneHref} className="font-display text-3xl hover:text-hover">
+								<a href={contact.phoneHref} className="text-2xl font-semibold tracking-wide hover:text-hover">
 									{contact.phone}
 								</a>
 							</dd>

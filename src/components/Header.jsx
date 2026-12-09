@@ -19,7 +19,7 @@ export default function Header() {
 				<a href="#top" className="flex items-center gap-3" onClick={close}>
 					<img src={logo} alt="" className="h-11 w-11" />
 					<span className="leading-tight">
-						<span className="block font-display text-lg">Bénédicte Manin</span>
+						<span className="block font-title text-2xl font-semibold leading-none">Bénédicte Manin</span>
 						<span className="block text-sm text-muted">Naturopathe</span>
 					</span>
 				</a>

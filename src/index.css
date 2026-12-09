@@ -1,14 +1,36 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Thème : couleurs et arrondis remplacent ceux de Tailwind (pas d'extension) */
+@theme {
+	--color-*: initial;
+	--color-primary: #513727;
+	--color-white: #ffffff;
+	--color-shadow: #f6f6f6;
+	--color-accent: #e9d37c;
+	--color-copyright: #bfbfbf;
+	--color-primarySoft: #daa67e;
+	--color-nothing: #fbf4f0;
+	--color-hover: #d39464;
+	--color-special: #140c0a;
+
+	--radius-*: initial;
+	--radius-none: 0;
+	--radius-sm: 0.125rem;
+	--radius-lg: 0.5rem;
+	--radius-full: 9999px;
+	--radius-primary: 1.25rem;
+
+	--font-title: "Dancing Script", cursive;
+	--font-text: "Fustat", sans-serif;
+}
 
 @layer components {
 	.supportSwitchOn {
-		@apply bg-primary rounded-t-primary bg-opacity-40;
+		@apply bg-primary/40 rounded-t-primary;
 	}
 
 	.supportSwitchOff {
-		@apply bg-primary rounded-t-primary bg-opacity-20;
+		@apply bg-primary/20 rounded-t-primary;
 	}
 
 	.input {

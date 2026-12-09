@@ -25,14 +25,15 @@ Config Vite + Vitest (jsdom, `globals`, `src/setupTests.js`) : `vite.config.js`.
 - **Contenu dans `src/data/`** : `techniques.jsx` (les 4 accompagnements : texte, image, mentions légales), `prestations.js` (grille tarifaire), `contact.js` (téléphone, email, adresse, URL Google Maps). Modifier un tarif ou un texte = modifier ces fichiers, pas les composants.
 - **Navigation par ancres** : les `id` de section (`#firstSection`, `#whatIsIt`, `#MonAccompagnement`, `#Prestation`, `#Contact`) sont visés par le menu et les CTA « Prendre rendez-vous ». Les renommer casse la nav (couvert par les tests). Le décalage du header sticky est géré par `scroll-padding-top` sur `html`.
 - **Menu mobile** : `useState` dans `Header.jsx` ; une seule `<nav aria-label="Navigation principale">` affichée en ligne dès `md`, repliée en dessous.
-- **Accompagnements** : un seul composant `Techniques.jsx` (pattern ARIA tabs + navigation flèches) ; onglets verticaux sur desktop, pastilles défilantes sur mobile.
-- SEO (title, description) et Google Fonts (Marcellus, Fustat, Dancing Script) dans `index.html`.
+- **Accompagnements** : `Techniques.jsx` (pattern ARIA tabs + flèches) : 4 vignettes illustrées (2×2 mobile, 4 colonnes desktop) puis le détail du soin choisi. Pas de `loading="lazy"` sur une `<img>` dont le `src` change : Chrome ne recharge pas l'image.
+- **Contenu validé par la cliente** : ne pas reformuler ni ajouter de texte (en particulier `Naturopathy.jsx`, couvert par des tests) ; seul le design peut évoluer.
+- SEO (title, description) et Google Fonts (Dancing Script, Fustat) dans `index.html`.
 
 ## Styles / Tailwind v4
 
 - Pas de `tailwind.config.js` : le thème est défini en CSS dans `src/index.css` via `@theme`, chargé par le plugin `@tailwindcss/vite`.
 - `@theme` **réinitialise** couleurs et arrondis (`--color-*: initial;`, `--radius-*: initial;`) : seules les couleurs du thème existent (`primary`, `special`, `accent`, `hover`, `nothing`, `muted`, `line`, `gold-deep`, `white`, …) — `text-gray-500`, `bg-black`, etc. ne génèrent rien. Opacité : `bg-primary/40`.
-- Typo : `font-display` (Marcellus) pour tous les titres via la couche `base`, `font-text` (Fustat) pour le corps, `font-title` (Dancing Script) réservé à la signature.
+- **Typo = charte graphique, ne pas changer** : `font-title` (Dancing Script) pour tous les titres via la couche `base`, `font-text` (Fustat) pour tout le reste (prix, téléphone, sous-titres de soin).
 - Direction visuelle : fond blanc, une seule bande lin (`bg-nothing`, section naturopathie) et une bande brune (tarifs) ; l'anneau doré du hero (`.anneau`, tracé au chargement) est le seul mouvement autonome. `prefers-reduced-motion` coupe animations et transitions.
 
 ## Déploiement

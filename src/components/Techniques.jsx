@@ -6,9 +6,18 @@ import { techniques } from "../data/techniques";
 export default function Techniques() {
 	const [active, setActive] = useState(0);
 	const tabsRef = useRef([]);
+	const panelRef = useRef(null);
 	const t = techniques[active];
 
-	const select = (i) => setActive(i);
+	// Sur mobile, le détail est sous la grille : on l'amène à l'écran après un choix
+	const choose = (i) => {
+		setActive(i);
+		if (window.matchMedia?.("(max-width: 767px)").matches) {
+			requestAnimationFrame(() =>
+				panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+			);
+		}
+	};
 
 	// Navigation clavier entre vignettes (flèches, Début, Fin)
 	const onKeyDown = (e) => {
@@ -23,7 +32,7 @@ export default function Techniques() {
 		}[e.key];
 		if (next === undefined) return;
 		e.preventDefault();
-		select(next);
+		setActive(next);
 		tabsRef.current[next]?.focus();
 	};
 
@@ -42,7 +51,7 @@ export default function Techniques() {
 					role="tablist"
 					aria-label="Accompagnements"
 					onKeyDown={onKeyDown}
-					className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6"
+					className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-6"
 				>
 					{techniques.map((item, i) => {
 						const selected = i === active;
@@ -55,40 +64,36 @@ export default function Techniques() {
 								aria-selected={selected}
 								aria-controls="panel-soin"
 								tabIndex={selected ? 0 : -1}
-								onClick={() => select(i)}
-								className="group flex flex-col justify-start text-left"
+								onClick={() => choose(i)}
+								className="soin-tile group flex flex-col justify-start text-left"
 							>
-								<span
-									className={`block overflow-hidden rounded-primary ring-offset-4 transition ${
-										selected ? "ring-2 ring-gold-deep" : "opacity-70 group-hover:opacity-100"
-									}`}
-								>
+								<span className="soin-tile__media relative block overflow-hidden rounded-primary">
 									<img
 										src={item.image}
 										alt=""
-										className="aspect-[4/3] w-full object-cover"
+										className="soin-tile__img aspect-[4/3] w-full object-cover"
 									/>
+									<span aria-hidden="true" className="soin-tile__veil absolute inset-0 bg-primary" />
 								</span>
-								<span
-									className={`mt-3 block font-title text-2xl leading-tight md:text-[1.7rem] ${
-										selected ? "text-primary" : "text-muted group-hover:text-primary"
-									}`}
-								>
+								<span className="soin-tile__title mt-3 block font-title text-2xl leading-tight md:text-[1.7rem]">
 									{item.title}
 								</span>
+								<span aria-hidden="true" className="soin-tile__bar mt-2 block h-[3px] rounded-full bg-gold-deep" />
 							</button>
 						);
 					})}
 				</div>
 
 				<div
+					ref={panelRef}
 					role="tabpanel"
 					id="panel-soin"
 					aria-labelledby={`tab-${t.id}`}
 					tabIndex={0}
-					className="mt-10 grid gap-10 rounded-primary bg-nothing p-8 md:mt-14 md:grid-cols-[1fr_18rem] md:p-12"
+					className="mt-10 grid scroll-mt-24 gap-10 rounded-primary bg-nothing p-8 md:mt-14 md:grid-cols-[1fr_18rem] md:p-12"
 				>
-					<div className="max-w-[62ch]">
+					{/* key : relance l'animation d'entrée à chaque changement de soin */}
+					<div key={t.id} className="soin-in max-w-[62ch]">
 						<h3 className="text-4xl">{t.title}</h3>
 						{t.quote && (
 							<p className="mt-4 text-lg font-semibold italic">{t.quote}</p>
@@ -101,12 +106,19 @@ export default function Techniques() {
 							</p>
 						)}
 					</div>
-					<img
-						key={t.id}
-						src={t.image}
-						alt=""
-						className="hidden aspect-[3/4] w-full rounded-primary object-cover md:block"
-					/>
+
+					{/* Les 4 images restent montées : fondu enchaîné, aucun changement de src */}
+					<div className="relative hidden aspect-[3/4] w-full overflow-hidden rounded-primary md:block">
+						{techniques.map((item, i) => (
+							<img
+								key={item.id}
+								src={item.image}
+								alt=""
+								data-active={i === active}
+								className="soin-panel-img absolute inset-0 h-full w-full object-cover"
+							/>
+						))}
+					</div>
 				</div>
 			</Container>
 		</section>

@@ -97,3 +97,117 @@
 		stroke-dashoffset: 0;
 	}
 }
+
+/* ── Accompagnements : vignettes ─────────────────────────────
+   Repos : image désaturée sous un voile brun.
+   Survol : la vignette se soulève, l'image reprend ses couleurs et zoome,
+   un trait doré commence à se tracer sous le titre.
+   Choix : « pop » de la vignette, cadre doré, ombre portée, trait complet. */
+.soin-tile__media {
+	transition:
+		transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+		box-shadow 0.5s ease;
+}
+.soin-tile__img {
+	filter: grayscale(0.55) saturate(0.8);
+	transition:
+		transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+		filter 0.5s ease;
+}
+.soin-tile__veil {
+	opacity: 0.22;
+	transition: opacity 0.5s ease;
+}
+.soin-tile__title {
+	color: var(--color-muted);
+	transition: color 0.3s ease;
+}
+.soin-tile__bar {
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.soin-tile:hover .soin-tile__media {
+	transform: translateY(-4px);
+}
+.soin-tile:hover .soin-tile__img {
+	transform: scale(1.06);
+	filter: none;
+}
+.soin-tile:hover .soin-tile__veil {
+	opacity: 0;
+}
+.soin-tile:hover .soin-tile__title {
+	color: var(--color-primary);
+}
+.soin-tile:hover .soin-tile__bar {
+	transform: scaleX(0.35);
+}
+
+.soin-tile[aria-selected="true"] .soin-tile__media {
+	transform: translateY(-8px);
+	box-shadow:
+		0 0 0 4px var(--color-white),
+		0 0 0 6px var(--color-gold-deep),
+		0 24px 40px -20px rgb(81 55 39 / 0.7);
+	animation: tile-pop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.soin-tile[aria-selected="true"] .soin-tile__img {
+	transform: scale(1.06);
+	filter: none;
+}
+.soin-tile[aria-selected="true"] .soin-tile__veil {
+	opacity: 0;
+}
+.soin-tile[aria-selected="true"] .soin-tile__title {
+	color: var(--color-primary);
+}
+.soin-tile[aria-selected="true"] .soin-tile__bar {
+	transform: scaleX(1);
+}
+.soin-tile:focus-visible {
+	outline: none;
+}
+.soin-tile:focus-visible .soin-tile__media {
+	outline: 2px solid var(--color-gold-deep);
+	outline-offset: 8px;
+}
+
+@keyframes tile-pop {
+	0% {
+		transform: translateY(0) scale(0.95);
+	}
+	55% {
+		transform: translateY(-10px) scale(1.03);
+	}
+	100% {
+		transform: translateY(-8px) scale(1);
+	}
+}
+
+/* ── Accompagnements : panneau de détail ── */
+.soin-in {
+	animation: soin-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes soin-in {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+.soin-panel-img {
+	opacity: 0;
+	transform: scale(1.08);
+	transition:
+		opacity 0.7s ease,
+		transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.soin-panel-img[data-active="true"] {
+	opacity: 1;
+	transform: scale(1);
+}

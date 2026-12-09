@@ -1,7 +1,7 @@
 import reflexologie from "../assets/plant.jpeg";
-import fleursDeBach from "../assets/Feuilles de plante.jpg";
+import fleursDeBach from "../assets/fleurs-de-bach.jpg";
 import massage from "../assets/naturo.webp";
-import drainage from "../assets/Zen Sand Stones.jpg";
+import drainage from "../assets/drainage-lymphatique.jpg";
 
 // Source unique des accompagnements (onglets desktop + accordéon mobile)
 export const techniques = [

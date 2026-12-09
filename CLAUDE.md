@@ -21,21 +21,19 @@ Config Vite + Vitest (jsdom, `globals`, `src/setupTests.js`) : `vite.config.js`.
 
 ## Architecture
 
-- `src/App.jsx` empile les sections dans l'ordre : `Header` (fixe) → `HeroHeader` → `FirstSection` (à propos) → `SecondSection` (la naturopathie + accompagnements) → `ThirdSection` (prestations/tarifs) → `Contact` → `Footer`.
-- **Navigation par ancres** : les liens du menu (`components/common/Section.jsx`) et `Button` pointent vers des `id` posés sur chaque section (`#firstSection`, `#whatIsIt`, `#MonAccompagnement`, `#Prestation`, `#Contact`). Renommer un `id` casse la nav (couvert par `src/App.test.jsx`) ; les sections utilisent `scroll-mt-20` pour compenser le header fixe.
-- **Menu burger mobile** : `Header/includes/function.js` manipule le DOM directement (`document.querySelector` sur `#burger`, `#section`, `#contact`) au lieu d'utiliser du state React. Garder ces `id` si on touche au Header.
-- **Desktop vs mobile** : certaines sections ont deux composants distincts rendus selon le breakpoint (ex. `Support.jsx` en onglets pour `md+`, `SupportMobile.jsx` sinon, via `hidden md:block` / `block md:hidden`). Toute modif de contenu doit être faite dans les deux.
-- **Contenu en dur dans le JSX** : les textes (ex. tableau `tabsData` dans `Support.jsx`) sont codés directement dans les composants, pas de fichier de données.
-- Chaque section = `components/<Section>/<Section>.jsx` + sous-composants dans `includes/` ; composants réutilisables dans `components/common/`. Tout fichier contenant du JSX doit être en `.jsx`.
-- SEO (title, meta description/keywords) et import des Google Fonts (Dancing Script, Fustat) sont dans `index.html`.
+- `src/App.jsx` empile les sections : `Header` (sticky) → `main` : `Hero` → `About` → `Naturopathy` → `Techniques` → `Pricing` → `Contact` → `Footer`. Un composant par section, à plat dans `src/components/` ; briques partagées dans `components/common/` (`Container`, `Button` avec variantes `primary` / `gold` / `ghost`, `SectionHeading`).
+- **Contenu dans `src/data/`** : `techniques.jsx` (les 4 accompagnements : texte, image, mentions légales), `prestations.js` (grille tarifaire), `contact.js` (téléphone, email, adresse, URL Google Maps). Modifier un tarif ou un texte = modifier ces fichiers, pas les composants.
+- **Navigation par ancres** : les `id` de section (`#firstSection`, `#whatIsIt`, `#MonAccompagnement`, `#Prestation`, `#Contact`) sont visés par le menu et les CTA « Prendre rendez-vous ». Les renommer casse la nav (couvert par les tests). Le décalage du header sticky est géré par `scroll-padding-top` sur `html`.
+- **Menu mobile** : `useState` dans `Header.jsx` ; une seule `<nav aria-label="Navigation principale">` affichée en ligne dès `md`, repliée en dessous.
+- **Accompagnements** : un seul composant `Techniques.jsx` (pattern ARIA tabs + navigation flèches) ; onglets verticaux sur desktop, pastilles défilantes sur mobile.
+- SEO (title, description) et Google Fonts (Marcellus, Fustat, Dancing Script) dans `index.html`.
 
 ## Styles / Tailwind v4
 
 - Pas de `tailwind.config.js` : le thème est défini en CSS dans `src/index.css` via `@theme`, chargé par le plugin `@tailwindcss/vite`.
-- `@theme` **réinitialise** les couleurs et arrondis (`--color-*: initial;`, `--radius-*: initial;`) : seules les couleurs du thème existent (`primary`, `primarySoft`, `accent`, `hover`, `shadow`, `nothing`, `special`, `copyright`, `white`) — `text-gray-500`, `bg-black`, etc. ne génèrent rien. Arrondi custom : `rounded-primary`. Polices : `font-title`, `font-text`.
-- Opacité : syntaxe v4 `bg-primary/40` (plus de `bg-opacity-*`).
-- Images de fond en classes arbitraires `bg-[url('./assets/…')]` : le chemin est résolu par Vite relativement à `src/index.css`.
-- Classes composants partagées (`.supportSwitchOn/Off`, `.input`) dans `src/index.css` ; CSS spécifique aux onglets dans `SecondSection/Support/support.css`.
+- `@theme` **réinitialise** couleurs et arrondis (`--color-*: initial;`, `--radius-*: initial;`) : seules les couleurs du thème existent (`primary`, `special`, `accent`, `hover`, `nothing`, `muted`, `line`, `gold-deep`, `white`, …) — `text-gray-500`, `bg-black`, etc. ne génèrent rien. Opacité : `bg-primary/40`.
+- Typo : `font-display` (Marcellus) pour tous les titres via la couche `base`, `font-text` (Fustat) pour le corps, `font-title` (Dancing Script) réservé à la signature.
+- Direction visuelle : fond blanc, une seule bande lin (`bg-nothing`, section naturopathie) et une bande brune (tarifs) ; l'anneau doré du hero (`.anneau`, tracé au chargement) est le seul mouvement autonome. `prefers-reduced-motion` coupe animations et transitions.
 
 ## Déploiement
 

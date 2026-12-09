@@ -4,34 +4,37 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Projet
 
-Site vitrine one-page (SPA) d'une naturopathe (Bénédicte Manin). Create React App (react-scripts 5) + React 18 + Tailwind CSS, hébergé sur Firebase Hosting. Contenu et UI entièrement en français. Pas de backend, pas de routing, pas de state global.
+Site vitrine one-page (SPA) d'une naturopathe (Bénédicte Manin). Vite + React 19 + Tailwind CSS v4, hébergé sur Firebase Hosting. Contenu et UI entièrement en français. Pas de backend, pas de routing, pas de state global.
 
 ## Commandes
 
 ```bash
-npm start            # dev server (http://localhost:3000)
-npm run build        # build prod dans build/
-npm test             # Jest en mode watch (aucun test n'existe pour l'instant)
-npm test -- --watchAll=false src/chemin/Fichier.test.js   # un seul test, sans watch
-firebase deploy --only hosting   # déploie build/ sur le projet "site-web-naturopathie-734d1"
+npm run dev          # dev server (http://localhost:5173)
+npm run build        # build prod dans build/ (outDir gardé pour firebase.json)
+npm run preview      # sert build/ en local
+npm test             # Vitest en mode watch
+npx vitest run src/App.test.jsx   # un seul fichier, sans watch
+firebase deploy --only hosting    # déploie build/ sur le projet "site-web-naturopathie-734d1"
 ```
 
-Pas de script lint dédié : ESLint (`react-app`) tourne via `npm start` / `npm run build`.
+Config Vite + Vitest (jsdom, `globals`, `src/setupTests.js`) : `vite.config.js`. Point d'entrée : `index.html` (racine) → `src/main.jsx`.
 
 ## Architecture
 
-- `src/App.js` empile les sections dans l'ordre : `Header` (fixe) → `HeroHeader` → `FirstSection` (à propos) → `SecondSection` (la naturopathie + accompagnements) → `ThirdSection` (prestations/tarifs) → `Contact` → `Footer`.
-- **Navigation par ancres** : les liens du menu (`components/common/Section.js`) et `Button` pointent vers des `id` posés sur chaque section (`#firstSection`, `#whatIsIt`, `#MonAccompagnement`, `#Prestation`, `#Contact`). Renommer un `id` casse la nav ; les sections utilisent `scroll-mt-20` pour compenser le header fixe.
+- `src/App.jsx` empile les sections dans l'ordre : `Header` (fixe) → `HeroHeader` → `FirstSection` (à propos) → `SecondSection` (la naturopathie + accompagnements) → `ThirdSection` (prestations/tarifs) → `Contact` → `Footer`.
+- **Navigation par ancres** : les liens du menu (`components/common/Section.jsx`) et `Button` pointent vers des `id` posés sur chaque section (`#firstSection`, `#whatIsIt`, `#MonAccompagnement`, `#Prestation`, `#Contact`). Renommer un `id` casse la nav (couvert par `src/App.test.jsx`) ; les sections utilisent `scroll-mt-20` pour compenser le header fixe.
 - **Menu burger mobile** : `Header/includes/function.js` manipule le DOM directement (`document.querySelector` sur `#burger`, `#section`, `#contact`) au lieu d'utiliser du state React. Garder ces `id` si on touche au Header.
-- **Desktop vs mobile** : certaines sections ont deux composants distincts rendus selon le breakpoint (ex. `Support.js` en onglets pour `md+`, `SupportMobile.js` sinon, via `hidden md:block` / `block md:hidden`). Toute modif de contenu doit être faite dans les deux.
-- **Contenu en dur dans le JSX** : les textes (ex. tableau `tabsData` dans `Support.js`) sont codés directement dans les composants, pas de fichier de données.
-- Chaque section = `components/<Section>/<Section>.js` + sous-composants dans `includes/` ; composants réutilisables dans `components/common/`.
-- SEO (title, meta description/keywords) et import des Google Fonts (Dancing Script, Fustat) sont dans `public/index.html`.
+- **Desktop vs mobile** : certaines sections ont deux composants distincts rendus selon le breakpoint (ex. `Support.jsx` en onglets pour `md+`, `SupportMobile.jsx` sinon, via `hidden md:block` / `block md:hidden`). Toute modif de contenu doit être faite dans les deux.
+- **Contenu en dur dans le JSX** : les textes (ex. tableau `tabsData` dans `Support.jsx`) sont codés directement dans les composants, pas de fichier de données.
+- Chaque section = `components/<Section>/<Section>.jsx` + sous-composants dans `includes/` ; composants réutilisables dans `components/common/`. Tout fichier contenant du JSX doit être en `.jsx`.
+- SEO (title, meta description/keywords) et import des Google Fonts (Dancing Script, Fustat) sont dans `index.html`.
 
-## Styles / Tailwind — piège
+## Styles / Tailwind v4
 
-- `package.json` déclare `tailwindcss@^4`, mais **CRA ignore `postcss.config.js` et utilise le Tailwind 3.4 embarqué dans `node_modules/react-scripts/node_modules`**. Le code est donc du Tailwind v3 (`@tailwind base;`, `tailwind.config.js` en `module.exports`, `bg-opacity-*`). Ne pas utiliser la syntaxe v4 (`@import "tailwindcss"`, `@theme`).
-- `tailwind.config.js` **remplace** (pas `extend`) `colors`, `borderRadius` et `fontFamily` : seules les couleurs du thème existent (`primary`, `primarySoft`, `accent`, `hover`, `shadow`, `nothing`, `special`, `copyright`, `white`) — `text-gray-500`, `bg-black`, etc. ne fonctionnent pas. Arrondi custom : `rounded-primary`. Polices : `font-title`, `font-text`.
+- Pas de `tailwind.config.js` : le thème est défini en CSS dans `src/index.css` via `@theme`, chargé par le plugin `@tailwindcss/vite`.
+- `@theme` **réinitialise** les couleurs et arrondis (`--color-*: initial;`, `--radius-*: initial;`) : seules les couleurs du thème existent (`primary`, `primarySoft`, `accent`, `hover`, `shadow`, `nothing`, `special`, `copyright`, `white`) — `text-gray-500`, `bg-black`, etc. ne génèrent rien. Arrondi custom : `rounded-primary`. Polices : `font-title`, `font-text`.
+- Opacité : syntaxe v4 `bg-primary/40` (plus de `bg-opacity-*`).
+- Images de fond en classes arbitraires `bg-[url('./assets/…')]` : le chemin est résolu par Vite relativement à `src/index.css`.
 - Classes composants partagées (`.supportSwitchOn/Off`, `.input`) dans `src/index.css` ; CSS spécifique aux onglets dans `SecondSection/Support/support.css`.
 
 ## Déploiement

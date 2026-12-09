@@ -102,3 +102,47 @@ describe("Tarifs", () => {
 		).toBe(true);
 	});
 });
+
+describe("La naturopathie (contenu d'origine conservé)", () => {
+	beforeEach(() => render(<App />));
+	const section = () => document.getElementById("whatIsIt");
+
+	it("garde le sous-titre « Qu'est-ce que c'est ? »", () => {
+		expect(
+			within(section()).getByRole("heading", { name: "Qu'est-ce que c'est ?" })
+		).toBeInTheDocument();
+	});
+
+	it.each([
+		"est reconnue depuis 2001 par l’OMS comme médecine traditionnelle.",
+		"Elle s’intéresse à la personne dans sa globalité, dans ses dimensions physique, psychique, émotionnelle, énergétique.",
+		"Elle vise à préserver et optimiser votre santé globale, votre qualité de vie en harmonie avec votre environnement.",
+		"s’inspire des enseignements d’Hippocrate",
+		"est préventive, elle s’appuie sur les capacités d’autoguérison de notre corps.",
+		"est éducatrice de santé",
+		"se base sur l’alimentation, l’hygiène de vie, l’activité physique, l’émotionnel.",
+		"nous retraçons ensemble les moments clés de votre histoire de vie",
+		"je vous accompagne dans votre programme, votre motivation et la transmission de conseils adaptés.",
+		"Le naturopathe ne pose aucun diagnostic, ne délivre pas de prescription.",
+	])("contient le texte d'origine « %s »", (txt) => {
+		expect(section().textContent.replace(/\s+/g, " ")).toContain(txt);
+	});
+
+	it("n'ajoute pas de titres inventés", () => {
+		for (const t of ["Remonter à la cause", "Prévenir", "Rendre autonome", "S’appuyer sur la nature"]) {
+			expect(within(section()).queryByText(t)).toBeNull();
+		}
+	});
+});
+
+describe("Accompagnements : les 4 soins sont visibles et illustrés", () => {
+	it("affiche une vignette avec image chargée immédiatement pour chaque soin", () => {
+		render(<App />);
+		const tabs = within(screen.getByRole("tablist", { name: "Accompagnements" })).getAllByRole("tab");
+		tabs.forEach((tab) => {
+			const img = tab.querySelector("img");
+			expect(img).not.toBeNull();
+			expect(img).not.toHaveAttribute("loading", "lazy");
+		});
+	});
+});

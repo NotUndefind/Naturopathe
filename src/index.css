@@ -3,15 +3,19 @@
 /* Thème : couleurs et arrondis remplacent ceux de Tailwind (pas d'extension) */
 @theme {
 	--color-*: initial;
-	--color-primary: #513727;
+	--color-primary: #513727; /* brun écorce : texte, bande tarifs */
 	--color-white: #ffffff;
 	--color-shadow: #f6f6f6;
-	--color-accent: #e9d37c;
+	--color-accent: #e9d37c; /* or du logo : anneau, CTA sur fond sombre */
 	--color-copyright: #bfbfbf;
 	--color-primarySoft: #daa67e;
-	--color-nothing: #fbf4f0;
-	--color-hover: #d39464;
+	--color-nothing: #fbf4f0; /* lin : une seule bande */
+	--color-hover: #d39464; /* argile : survols */
 	--color-special: #140c0a;
+	/* Teintes dérivées */
+	--color-muted: #7a6355; /* texte secondaire, 5.9:1 sur blanc */
+	--color-line: #e8dfd8; /* filets */
+	--color-gold-deep: #a8892f; /* or lisible pour focus et repères */
 
 	--radius-*: initial;
 	--radius-none: 0;
@@ -20,28 +24,76 @@
 	--radius-full: 9999px;
 	--radius-primary: 1.25rem;
 
-	--font-title: "Dancing Script", cursive;
-	--font-text: "Fustat", sans-serif;
+	--font-display: "Marcellus", Georgia, serif;
+	--font-title: "Dancing Script", cursive; /* signature uniquement */
+	--font-text: "Fustat", system-ui, sans-serif;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 5rem;
+	}
+	body {
+		@apply bg-white font-text text-primary antialiased;
+		font-size: 1.0625rem;
+		line-height: 1.65;
+	}
+	h1,
+	h2,
+	h3 {
+		@apply font-display font-normal;
+		line-height: 1.1;
+		text-wrap: balance;
+	}
+	p {
+		text-wrap: pretty;
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-gold-deep);
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			animation: none !important;
+			transition: none !important;
+		}
+	}
 }
 
 @layer components {
-	.supportSwitchOn {
-		@apply bg-primary/40 rounded-t-primary;
+	/* Texte courant des accompagnements */
+	.soin > * + * {
+		margin-top: 0.9em;
 	}
-
-	.supportSwitchOff {
-		@apply bg-primary/20 rounded-t-primary;
-	}
-
-	.input {
-		@apply rounded-primary p-2;
+	.soin h4 {
+		@apply font-display text-xl;
+		margin-top: 1.6em;
 	}
 }
 
-.heroHeaderH1 {
-	text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.5);
+/* Le seul mouvement autonome : l'anneau doré du hero se trace au chargement */
+@keyframes trace-anneau {
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
 }
-
-.heroHeaderH2 {
-	text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.5);
+.anneau {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	animation: trace-anneau 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+	.anneau {
+		stroke-dashoffset: 0;
+	}
 }

@@ -1,38 +1,31 @@
-import React from "react";
-//Components
-import Header from "./components/Header/Header";
-import Footer from "./components/Footer/Footer";
-import HeroHeader from "./components/HeroHeader/HeroHeader";
-import FirstSection from "./components/FirstSection/FirstSection";
-import SecondSection from "./components/SecondSection/SecondSection";
-import ThirdSection from "./components/ThirdSection/ThirdSection";
-import Contact from "./components/Contact/Contact";
-
-//Assets
-import Button from "./components/common/Button";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Naturopathy from "./components/Naturopathy";
+import Techniques from "./components/Techniques";
+import Pricing from "./components/Pricing";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 export default function App() {
 	return (
-		<div className="px-3">
-			<div className="vw-100 mx-auto mt-1 relative">
-				<Header></Header>
-				<div className="lg:max-w-screen-lg md:max-w-screen-md mx-auto pt-20">
-					<HeroHeader></HeroHeader>
-
-					<div className="max-w-fit mx-auto my-10">
-						<Button mess="Contactez moi" href="#Contact"></Button>
-					</div>
-
-					<FirstSection></FirstSection>
-
-					<SecondSection></SecondSection>
-
-					<ThirdSection></ThirdSection>
-
-					<Contact></Contact>
-				</div>
-			</div>
-			<Footer></Footer>
-		</div>
+		<>
+			<a
+				href="#contenu"
+				className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
+			>
+				Aller au contenu
+			</a>
+			<Header />
+			<main id="contenu">
+				<Hero />
+				<About />
+				<Naturopathy />
+				<Techniques />
+				<Pricing />
+				<Contact />
+			</main>
+			<Footer />
+		</>
 	);
 }

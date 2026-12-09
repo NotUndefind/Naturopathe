@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "site-web-naturopathie-734d1"
-  }
+    "default": "naturopathe-4f6ac"
+  },
+  "targets": {},
+  "etags": {}
 }

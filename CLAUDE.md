@@ -14,7 +14,7 @@ npm run build        # build prod dans build/ (outDir gardé pour firebase.json)
 npm run preview      # sert build/ en local
 npm test             # Vitest en mode watch
 npx vitest run src/App.test.jsx   # un seul fichier, sans watch
-firebase deploy --only hosting    # déploie build/ sur le projet "site-web-naturopathie-734d1"
+firebase deploy --only hosting    # déploie build/ sur le projet "naturopathe-4f6ac"
 ```
 
 Config Vite + Vitest (jsdom, `globals`, `src/setupTests.js`) : `vite.config.js`. Point d'entrée : `index.html` (racine) → `src/main.jsx`.

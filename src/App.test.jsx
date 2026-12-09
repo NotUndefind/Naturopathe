@@ -146,3 +146,21 @@ describe("Accompagnements : les 4 soins sont visibles et illustrés", () => {
 		});
 	});
 });
+
+describe("Accompagnements : image du panneau", () => {
+	it("contient les 4 images, seule celle du soin choisi est active et identique à sa vignette", async () => {
+		const user = userEvent.setup();
+		render(<App />);
+		const panel = screen.getByRole("tabpanel");
+		const imgs = panel.querySelectorAll("img");
+		expect(imgs).toHaveLength(4);
+
+		for (const tab of within(screen.getByRole("tablist", { name: "Accompagnements" })).getAllByRole("tab")) {
+			await user.click(tab);
+			const active = panel.querySelectorAll('img[data-active="true"]');
+			expect(active).toHaveLength(1);
+			expect(active[0].getAttribute("src")).toBe(tab.querySelector("img").getAttribute("src"));
+			expect(active[0].getAttribute("src")).not.toMatch(/\s|%20/);
+		}
+	});
+});

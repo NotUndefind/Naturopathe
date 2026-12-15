@@ -1,0 +1,73 @@
+# Mise en prod programmée des tarifs 2027.
+# Le 1er janvier 2027 à 8h (Paris = 07:00 UTC en hiver), fusionne la branche
+# release-2027 dans Main, lance les tests, build et déploie sur Firebase Hosting.
+# À supprimer après la mise en ligne.
+name: Release 2027 (tarifs)
+
+on:
+  schedule:
+    - cron: "0 7 1 1 *"
+  workflow_dispatch: # lancement manuel possible depuis l'onglet Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-2027
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      # Le cron revient chaque 1er janvier : on ne s'exécute qu'en 2027
+      - name: Garde-fou année
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(date -u +%Y)" = "2027" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Hors 2027 : rien à faire."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.go == 'true'
+        with:
+          ref: Main
+          fetch-depth: 0
+
+      - name: Fusionner release-2027 dans Main
+        if: steps.guard.outputs.go == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin release-2027
+          git merge --no-edit origin/release-2027
+
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.go == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer, tester, builder
+        if: steps.guard.outputs.go == 'true'
+        run: |
+          npm ci
+          npx vitest run
+          npm run build
+
+      - name: Déployer sur Firebase Hosting (live)
+        if: steps.guard.outputs.go == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_NATUROPATHE_4F6AC }}
+          projectId: naturopathe-4f6ac
+          channelId: live
+
+      # Main reflète la prod uniquement si le déploiement a réussi
+      - name: Pousser Main
+        if: steps.guard.outputs.go == 'true'
+        run: git push origin HEAD:Main

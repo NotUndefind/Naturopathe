@@ -89,12 +89,11 @@ describe("Tarifs", () => {
 	beforeEach(() => render(<App />));
 
 	it.each([
-		["Bilan de vitalité", "75 €"],
+		["Bilan de vitalité", "80 €"],
 		["Séance de suivi", "60 €"],
-		["Forfait 3 séances", "175 €"],
-		["Massage 1h", "70 €"],
+		["Forfait 3 séances", "180 €"],
+		["Massage 1h", "75 €"],
 		["Drainage 1h10", "80 €"],
-		["Séance 1h", "55 €"],
 	])("affiche « %s » à %s", (label, price) => {
 		const rows = within(document.getElementById("Prestation")).getAllByRole("listitem");
 		expect(
@@ -176,5 +175,22 @@ describe("SEO : contenu des 4 soins présent dans la page", () => {
 		expect(section).toHaveTextContent("circulation de la lymphe");
 		// Un seul soin visible à la fois
 		expect(screen.getAllByRole("tabpanel")).toHaveLength(1);
+	});
+});
+
+describe("Tarifs 2027 par discipline", () => {
+	it.each([
+		["Réflexologie plantaire", "Forfait 3 séances", "170 €"],
+		["Réflexologie plantaire", "Séance 1h", "60 €"],
+		["Fleurs de Bach", "Séance 1h", "60 €"],
+		["Naturopathie", "Forfait 3 séances", "180 €"],
+	])("%s : « %s » à %s", (discipline, label, price) => {
+		render(<App />);
+		const tarifs = within(document.getElementById("Prestation"));
+		const bloc = tarifs.getByRole("heading", { name: discipline }).parentElement;
+		const rows = within(bloc).getAllByRole("listitem");
+		expect(
+			rows.some((li) => li.textContent.includes(label) && li.textContent.endsWith(price))
+		).toBe(true);
 	});
 });

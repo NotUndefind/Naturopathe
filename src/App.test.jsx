@@ -164,3 +164,17 @@ describe("Accompagnements : image du panneau", () => {
 		}
 	});
 });
+
+describe("SEO : contenu des 4 soins présent dans la page", () => {
+	it("rend le texte de chaque soin dans le DOM, même non sélectionné", () => {
+		const { container } = render(<App />);
+		const section = container.querySelector("#MonAccompagnement");
+		// Un extrait propre à chaque soin : indexable sans clic
+		expect(section).toHaveTextContent("zones réflexes du pied");
+		expect(section).toHaveTextContent("Dr Edouard Bach");
+		expect(section).toHaveTextContent("gestes doux et fluides");
+		expect(section).toHaveTextContent("circulation de la lymphe");
+		// Un seul soin visible à la fois
+		expect(screen.getAllByRole("tabpanel")).toHaveLength(1);
+	});
+});

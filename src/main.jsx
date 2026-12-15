@@ -3,9 +3,16 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(
+const container = document.getElementById("root");
+const app = (
 	<React.StrictMode>
 		<App />
 	</React.StrictMode>
 );
+
+// En prod, index.html contient déjà le HTML pré-rendu : on l'hydrate.
+if (container.hasChildNodes()) {
+	ReactDOM.hydrateRoot(container, app);
+} else {
+	ReactDOM.createRoot(container).render(app);
+}

@@ -92,19 +92,28 @@ export default function Techniques() {
 					tabIndex={0}
 					className="mt-10 grid scroll-mt-24 gap-10 rounded-primary bg-nothing p-8 md:mt-14 md:grid-cols-[1fr_18rem] md:p-12"
 				>
-					{/* key : relance l'animation d'entrée à chaque changement de soin */}
-					<div key={t.id} className="soin-in max-w-[62ch]">
-						<h3 className="text-4xl">{t.title}</h3>
-						{t.quote && (
-							<p className="mt-4 text-lg font-semibold italic">{t.quote}</p>
-						)}
-						<div className="soin mt-8">{t.body}</div>
-						{t.legal && (
-							<p className="mt-10 text-sm text-muted">
-								<strong>Mentions légales :</strong>{" "}
-								{t.legal.charAt(0).toLowerCase() + t.legal.slice(1)}
-							</p>
-						)}
+					{/* Les 4 textes restent dans le DOM (indexés par Google) ; seul l'actif
+					    est affiché. Repasser de display:none à block relance .soin-in. */}
+					<div>
+						{techniques.map((item, i) => (
+							<div
+								key={item.id}
+								hidden={i !== active}
+								className="soin-in max-w-[62ch]"
+							>
+								<h3 className="text-4xl">{item.title}</h3>
+								{item.quote && (
+									<p className="mt-4 text-lg font-semibold italic">{item.quote}</p>
+								)}
+								<div className="soin mt-8">{item.body}</div>
+								{item.legal && (
+									<p className="mt-10 text-sm text-muted">
+										<strong>Mentions légales :</strong>{" "}
+										{item.legal.charAt(0).toLowerCase() + item.legal.slice(1)}
+									</p>
+								)}
+							</div>
+						))}
 					</div>
 
 					{/* Les 4 images restent montées : fondu enchaîné, aucun changement de src */}

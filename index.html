@@ -10,22 +10,81 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#513727" />
-		<title>Bénédicte Manin, naturopathe à Chonas-l’Amballan (Vienne)</title>
-		<link rel="shortcut icon" href="/favicon.png" type="image/png" />
+		<title>Naturopathe près de Vienne – Réflexologie, massage | Bénédicte Manin</title>
+		<link rel="icon" href="/favicon.png" type="image/png" />
+		<link rel="canonical" href="https://benedictemanin-naturopathe.fr/" />
 		<meta
 			name="description"
-			content="Bénédicte Manin, naturopathe à Chonas-l’Amballan près de Vienne : naturopathie, réflexologie plantaire, fleurs de Bach, massage relaxant et drainage lymphatique. Au cabinet ou en visio."
-		/>
-		<meta
-			name="keywords"
-			content="réflexologie, fleurs de Bach, massage relaxant, drainage lymphatique, bien-être, naturopathie"
+			content="Naturopathe à Chonas-l’Amballan, à 12 min de Vienne : naturopathie, réflexologie plantaire, fleurs de Bach, massage californien et drainage lymphatique."
 		/>
 		<meta name="author" content="Bénédicte Manin" />
-		<meta name="robots" content="index, follow" />
+		<meta name="robots" content="index, follow, max-image-preview:large" />
+		<meta name="geo.region" content="FR-38" />
+		<meta name="geo.placename" content="Chonas-l’Amballan" />
+
+		<!-- Open Graph / partage -->
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="fr_FR" />
+		<meta property="og:site_name" content="Bénédicte Manin, naturopathe" />
+		<meta property="og:url" content="https://benedictemanin-naturopathe.fr/" />
+		<meta property="og:title" content="Bénédicte Manin, naturopathe près de Vienne" />
+		<meta
+			property="og:description"
+			content="Naturopathie, réflexologie plantaire, fleurs de Bach, massage californien et drainage lymphatique à Chonas-l’Amballan, à 12 min de Vienne."
+		/>
+		<meta property="og:image" content="https://benedictemanin-naturopathe.fr/og-image.jpg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Bénédicte Manin dans son cabinet de naturopathie" />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<!-- Données structurées : fiche entreprise locale + prestations -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "HealthAndBeautyBusiness",
+				"@id": "https://benedictemanin-naturopathe.fr/#cabinet",
+				"name": "Bénédicte Manin, naturopathe",
+				"description": "Cabinet de naturopathie, réflexologie plantaire, fleurs de Bach, massage relaxant californien et drainage lymphatique manuel près de Vienne.",
+				"url": "https://benedictemanin-naturopathe.fr/",
+				"image": "https://benedictemanin-naturopathe.fr/og-image.jpg",
+				"logo": "https://benedictemanin-naturopathe.fr/favicon.png",
+				"telephone": "+33609894510",
+				"email": "benedicte.manin.naturo@gmail.com",
+				"priceRange": "45 € – 175 €",
+				"address": {
+					"@type": "PostalAddress",
+					"streetAddress": "50 passage des Cèdres",
+					"postalCode": "38121",
+					"addressLocality": "Chonas-l’Amballan",
+					"addressRegion": "Isère",
+					"addressCountry": "FR"
+				},
+				"geo": { "@type": "GeoCoordinates", "latitude": 45.4610, "longitude": 4.8145 },
+				"areaServed": ["Vienne", "Chonas-l’Amballan", "Roussillon", "Condrieu", "Isère", "Rhône"],
+				"founder": {
+					"@type": "Person",
+					"name": "Bénédicte Manin",
+					"jobTitle": "Naturopathe",
+					"knowsAbout": ["Naturopathie", "Réflexologie plantaire", "Fleurs de Bach", "Massage californien", "Drainage lymphatique"]
+				},
+				"hasOfferCatalog": {
+					"@type": "OfferCatalog",
+					"name": "Accompagnements",
+					"itemListElement": [
+						{ "@type": "Offer", "price": "75", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Naturopathie : bilan de vitalité" } },
+						{ "@type": "Offer", "price": "60", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Réflexologie plantaire" } },
+						{ "@type": "Offer", "price": "55", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Fleurs de Bach" } },
+						{ "@type": "Offer", "price": "70", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Massage relaxant californien" } },
+						{ "@type": "Offer", "price": "80", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Drainage lymphatique manuel" } }
+					]
+				}
+			}
+		</script>
 	</head>
 
 	<body>
-		<noscript>You need to enable JavaScript to run this app.</noscript>
+		
 		<div id="root"></div>
 		<script type="module" src="/src/main.jsx"></script>
 	</body>

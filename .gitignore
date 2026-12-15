@@ -7,10 +7,14 @@
 
 # testing
 /coverage
+/.vitest
 
 # production
 /build
 build.zip
+
+# firebase
+/.firebase
 
 # misc
 .DS_Store
